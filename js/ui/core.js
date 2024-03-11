@@ -822,12 +822,6 @@ class App extends Component {
         return asserts.assertObject(this.components_[name]);
     }
 
-    /** @override */
-    go(route) {
-        //route.touch(this);
-        super.go(route);
-    }
-
     /** @param {!Route} route */
     handle404(route) {
         this.notifyError("404 (Not Found): " + route.getPath());

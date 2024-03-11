@@ -107,7 +107,14 @@ class Component extends GoogUiComponent {
    * @param {!Route} route
    */
   goDown(route) {
-    // console.warn(`Component ${this.getName()} failed at ${route.peek()}`);
+    this.go404(route);
+  }
+
+  /**
+   * @param {!Route} route
+   */
+  go404(route) {
+    console.warn(`Component ${this.getName()} failed at ${route.peek()}`);
     route.fail(this);
   }
 
@@ -119,38 +126,6 @@ class Component extends GoogUiComponent {
       this.getParent()
     );
   }
-
-  // /**
-  //  * @override
-  //  */
-  // dispatchEvent(e) {
-  //   console.log("dispatching event", e, this);
-
-
-  //   var ancestorsTree, ancestor = this.getParentEventTarget();
-  //   if (ancestor) {
-  //     ancestorsTree = [];
-  //     for (; ancestor; ancestor = ancestor.getParentEventTarget()) {
-  //       ancestorsTree.push(ancestor);
-  //     }
-  //   }
-
-  //   console.log("ancestors tree", ancestorsTree);
-
-  //   return super.dispatchEvent(e);
-  // }
-
-  // /**
-  //  * Handle a keydown event.  Base implementation just propagates to parent
-  //  * component.  Can be used to implement key handling. 
-  //  * @param {!goog.events.BrowserEvent=} e
-  //  */
-  // handleKeyDown(e) {
-  //   const parent = this.parent();
-  //   if (parent) {
-  //     parent.handleKeyDown(e);
-  //   }
-  // }
 
   /**
    * Callback function that bubbles up the active component along the component

@@ -84,6 +84,10 @@ closure_js_library(
         "tabevent.js",
         "tabs.js",
     ],
+    suppress = [
+        "JSC_MISSING_RETURN_JSDOC",
+        "JSC_MISSING_PARAMETER_JSDOC",
+    ],
     deps = [
         ":core",
         ":template",
